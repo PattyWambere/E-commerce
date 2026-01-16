@@ -325,4 +325,3 @@ export const changePassword = async (req: Request, res: Response) => {
 export const logout = async (_req: Request, res: Response) => {
   res.json({ message: "Logged out successfully" });
 };
-

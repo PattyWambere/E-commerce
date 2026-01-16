@@ -82,6 +82,48 @@ export const getProductById = async (req: Request, res: Response) => {
  * Protected
  * Role: Admin / Vendor
  */
+/**
+ * @swagger
+ * /api/products/createProduct:
+ *   post:
+ *     summary: Create a new product
+ *     tags: [Products]
+ *     security:
+ *       - BearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *               - price
+ *               - categoryId
+ *             properties:
+ *               name:
+ *                 type: string
+ *               price:
+ *                 type: number
+ *               description:
+ *                 type: string
+ *               categoryId:
+ *                 type: string
+ *               inStock:
+ *                 type: boolean
+ *               quantity:
+ *                 type: number
+ *     responses:
+ *       201:
+ *         description: Product created successfully
+ *       400:
+ *         description: Invalid input
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Forbidden (role restriction)
+ */
+
 export const createProduct = async (req: Request, res: Response) => {
   const { name, price, description, categoryId, inStock, quantity } = req.body;
 
@@ -136,6 +178,49 @@ export const createProduct = async (req: Request, res: Response) => {
  * Role: Admin (all products)
  * Vendor (own products – enforce later with RBAC)
  */
+
+/**
+ * @swagger
+ * /api/products/updateProduct/{id}:
+ *   put:
+ *     summary: Update a product
+ *     tags: [Products]
+ *     security:
+ *       - BearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *               price:
+ *                 type: number
+ *               description:
+ *                 type: string
+ *               categoryId:
+ *                 type: string
+ *               inStock:
+ *                 type: boolean
+ *               quantity:
+ *                 type: number
+ *     responses:
+ *       200:
+ *         description: Product updated successfully
+ *       403:
+ *         description: Vendor cannot update another vendor's product
+ *       404:
+ *         description: Product not found
+ */
+
 export const updateProduct = async (req: Request, res: Response) => {
   const { id } = req.params;
   const { name, price, description, categoryId, inStock, quantity } = req.body;
@@ -196,6 +281,30 @@ export const updateProduct = async (req: Request, res: Response) => {
  * Protected
  * Role: Admin / Vendor (own product)
  */
+
+/**
+ * @swagger
+ * /api/products/deleteProduct/{id}:
+ *   delete:
+ *     summary: Delete a product
+ *     tags: [Products]
+ *     security:
+ *       - BearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       204:
+ *         description: Product deleted successfully
+ *       403:
+ *         description: Vendor cannot delete another vendor's product
+ *       404:
+ *         description: Product not found
+ */
+
 export const deleteProduct = async (req: Request, res: Response) => {
   const { id } = req.params;
   const userId = (req as any).userId;

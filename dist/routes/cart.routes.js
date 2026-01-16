@@ -1,10 +1,9 @@
 import { Router } from "express";
 import { getCart, addItem, updateItem, deleteItem, clearCart } from "../controllers/cart.controller";
-import { protect } from "../middleware/auth.middleware";
 const router = Router();
-router.get("/cartItems/", protect, getCart);
-router.post("/addCartItem/items", protect, addItem);
-router.put("/updateCartItem/items/:id", protect, updateItem);
-router.delete("/deleteCartItem/items/:id", protect, deleteItem);
-router.delete("/clearCart/", protect, clearCart);
+router.get("/:userId", getCart);
+router.post("/:userId/items", addItem);
+router.put("/:userId/items/:id", updateItem);
+router.delete("/:userId/items/:id", deleteItem);
+router.delete("/:userId", clearCart);
 export default router;

@@ -17,6 +17,10 @@ const options: swaggerJSDoc.Options = {
         url: "http://localhost:8008",
         description: "Local server",
       },
+      {
+        url: "https://e-commerce-kayr.onrender.com",
+        description: "LHosted server",
+      },
     ],
 
     components: {

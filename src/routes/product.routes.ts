@@ -14,8 +14,8 @@ router.get("/products", getProducts);
 router.get("/productsById/:id", getProductById);
 
 
-router.post("createProduct/", protect, authorize("admin", "vendor"), createProduct);
-router.put("updateProduct/:id", protect, authorize("admin", "vendor"), updateProduct);
-router.delete("deleteProduct/:id", protect, authorize("admin", "vendor"), deleteProduct);
+router.post("/createProduct", protect, authorize("admin", "vendor"), createProduct);
+router.put("/updateProduct/:id", protect, authorize("admin", "vendor"), updateProduct);
+router.delete("/deleteProduct/:id", protect, authorize("admin", "vendor"), deleteProduct);
 
 export default router;

@@ -1,98 +1,38 @@
 import { randomUUID } from "node:crypto";
-import { categoryModel } from "../models/category.model";
-/**
- * GET ALL CATEGORIES
- * GET /api/categories
- */
-export const getCategories = async (_req, res) => {
-    const categories = await categoryModel.find();
+import { categories } from "../data/categories.data";
+export const getCategories = (req, res) => {
     res.json(categories);
 };
-/**
- * GET CATEGORY BY ID
- * GET /api/categories/:id
- */
-export const getCategoriesById = async (req, res) => {
-    const { id } = req.params;
-    // Validate ID
-    if (!id) {
-        return res.status(400).json({ message: "Category ID is required" });
-    }
-    const category = await categoryModel.findOne({ id });
+export const getCategoriesById = (req, res) => {
+    const id = req.params.id;
+    const category = categories.find(c => c.id === id);
     if (!category) {
         return res.status(404).json({ message: "Category not found" });
     }
     res.json(category);
 };
-/**
- * CREATE CATEGORY
- * POST /api/categories
- */
-export const createCategory = async (req, res) => {
-    const { name, description } = req.body;
-    // Validate name
-    if (!name || typeof name !== "string") {
-        return res.status(400).json({
-            message: "Category name is required and must be a string"
-        });
-    }
-    // Prevent duplicate category names
-    const nameExists = await categoryModel.exists({
-        name: { $regex: new RegExp(`^${name}$`, "i") }
-    });
-    if (nameExists) {
-        return res.status(400).json({
-            message: "Category name already exists"
-        });
-    }
-    // Create category
-    const newCategory = await categoryModel.create({
+export const createCategory = (req, res) => {
+    const newCategory = {
         id: randomUUID(),
-        name,
-        description
-    });
+        name: req.body.name,
+        description: req.body.description,
+    };
+    categories.push(newCategory);
     res.status(201).json(newCategory);
 };
-/**
- * UPDATE CATEGORY
- * PUT /api/categories/:id
- */
-export const updateCategory = async (req, res) => {
-    const { id } = req.params;
-    const { name, description } = req.body;
-    // Validate name if provided
-    if (name !== undefined && typeof name !== "string") {
-        return res.status(400).json({
-            message: "Category name must be a string"
-        });
-    }
-    // Prevent duplicate names on update
-    if (name) {
-        const duplicate = await categoryModel.exists({
-            id: { $ne: id },
-            name: { $regex: new RegExp(`^${name}$`, "i") }
-        });
-        if (duplicate) {
-            return res.status(400).json({
-                message: "Another category with this name already exists"
-            });
-        }
-    }
-    const category = await categoryModel.findOneAndUpdate({ id }, { name, description }, { new: true });
-    if (!category) {
+export const updateCategory = (req, res) => {
+    const id = req.params.id;
+    const category = categories.find(c => c.id === id);
+    if (!category)
         return res.status(404).json({ message: "Category not found" });
-    }
+    category.name = req.body.name ?? category.name;
+    category.description = req.body.description ?? category.description;
     res.json(category);
 };
-/**
- * DELETE CATEGORY
- * DELETE /api/categories/:id
- */
-export const deleteCategory = async (req, res) => {
-    const { id } = req.params;
-    const result = await categoryModel.findOneAndDelete({ id });
-    if (!result) {
+export const deleteCategory = (req, res) => {
+    const index = categories.findIndex(c => c.id === req.params.id);
+    if (index === -1)
         return res.status(404).json({ message: "Category not found" });
-    }
+    categories.splice(index, 1);
     res.status(204).send();
 };

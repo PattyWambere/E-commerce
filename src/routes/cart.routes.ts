@@ -14,7 +14,7 @@ import {
 
 const router = Router();
 
-router.get("/cartItems/", protect, getCart);
+router.get("/cartItems", protect, getCart);
 router.post("/addCartItem/items", protect, addItem);
 router.put("/updateCartItem/items/:id", protect, updateItem);
 router.delete("/deleteCartItem/items/:id", protect, deleteItem);
